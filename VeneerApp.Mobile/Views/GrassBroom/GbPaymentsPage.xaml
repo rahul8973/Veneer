@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             xmlns:data="clr-namespace:VeneerApp.Mobile.Data.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbPaymentsPage"
+             x:DataType="viewmodels:GbPaymentsViewModel"
+             Title="Payments">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add" Command="{Binding AddCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <RefreshView IsRefreshing="{Binding IsRefreshing}"
+                 Command="{Binding RefreshCommand}">
+        <CollectionView ItemsSource="{Binding Payments}"
+                        SelectionMode="None">
+
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="0,8,0,0" Spacing="4">
+
+                    <!-- Cash/bank book in-out totals. -->
+                    <Grid Margin="16,4,16,4"
+                          ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="8"
+                          RowSpacing="8">
+
+                        <Border Grid.Row="0" Grid.Column="0"
+                                Padding="12"
+                                Stroke="#2E7D32"
+                                StrokeShape="RoundRectangle 8"
+                                BackgroundColor="#E8F5E9">
+                            <VerticalStackLayout Spacing="2">
+                                <Label FontSize="12" TextColor="#2E7D32" Text="Received Today" />
+                                <Label FontSize="18"
+                                       FontAttributes="Bold"
+                                       Text="{Binding TodayIn, StringFormat='{0:N2}'}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Row="0" Grid.Column="1"
+                                Padding="12"
+                                Stroke="#C62828"
+                                StrokeShape="RoundRectangle 8"
+                                BackgroundColor="#FFEBEE">
+                            <VerticalStackLayout Spacing="2">
+                                <Label FontSize="12" TextColor="#C62828" Text="Paid Today" />
+                                <Label FontSize="18"
+                                       FontAttributes="Bold"
+                                       Text="{Binding TodayOut, StringFormat='{0:N2}'}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="0"
+                                Padding="12"
+                                Stroke="#2E7D32"
+                                StrokeShape="RoundRectangle 8"
+                                BackgroundColor="#E8F5E9">
+                            <VerticalStackLayout Spacing="2">
+                                <Label FontSize="12" TextColor="#2E7D32" Text="Received This Month" />
+                                <Label FontSize="18"
+                                       FontAttributes="Bold"
+                                       Text="{Binding MonthIn, StringFormat='{0:N2}'}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="1"
+                                Padding="12"
+                                Stroke="#C62828"
+                                StrokeShape="RoundRectangle 8"
+                                BackgroundColor="#FFEBEE">
+                            <VerticalStackLayout Spacing="2">
+                                <Label FontSize="12" TextColor="#C62828" Text="Paid This Month" />
+                                <Label FontSize="18"
+                                       FontAttributes="Bold"
+                                       Text="{Binding MonthOut, StringFormat='{0:N2}'}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- Read-only outstanding balances aggregated from existing ledgers. -->
+                    <Label Margin="16,8,16,0"
+                           FontAttributes="Bold"
+                           Text="Outstanding Balances" />
+                    <Label Margin="16,0,16,0"
+                           FontSize="11"
+                           TextColor="Gray"
+                           Text="Informational — aggregated from purchases, sales, and advances." />
+
+                    <Grid Margin="16,4,16,4"
+                          ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="8"
+                          RowSpacing="8">
+
+                        <Border Grid.Row="0" Grid.Column="0"
+                                Padding="12"
+                                Stroke="#EF6C00"
+                                StrokeShape="RoundRectangle 8"
+                                BackgroundColor="#FFF3E0">
+                            <VerticalStackLayout Spacing="2">
+                                <Label FontSize="12" TextColor="#EF6C00" Text="Payable to Suppliers" />
+                                <Label FontSize="16"
+                                       FontAttributes="Bold"
+                                       Text="{Binding SupplierPayable, StringFormat='{0:N2}'}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Row="0" Grid.Column="1"
+                                Padding="12"
+                                Stroke="#1565C0"
+                                StrokeShape="RoundRectangle 8"
+                                BackgroundColor="#E3F2FD">
+                            <VerticalStackLayout Spacing="2">
+                                <Label FontSize="12" TextColor="#1565C0" Text="Receivable from Buyers" />
+                                <Label FontSize="16"
+                                       FontAttributes="Bold"
+                                       Text="{Binding BuyerReceivable, StringFormat='{0:N2}'}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="0"
+                                Padding="12"
+                                Stroke="#6A1B9A"
+                                StrokeShape="RoundRectangle 8"
+                                BackgroundColor="#F3E5F5">
+                            <VerticalStackLayout Spacing="2">
+                                <Label FontSize="12" TextColor="#6A1B9A" Text="Daily Labour Advances" />
+                                <Label FontSize="16"
+                                       FontAttributes="Bold"
+                                       Text="{Binding WorkerAdvanceOutstanding, StringFormat='{0:N2}'}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="1"
+                                Padding="12"
+                                Stroke="#6A1B9A"
+                                StrokeShape="RoundRectangle 8"
+                                BackgroundColor="#F3E5F5">
+                            <VerticalStackLayout Spacing="2">
+                                <Label FontSize="12" TextColor="#6A1B9A" Text="Packing Labour Advances" />
+                                <Label FontSize="16"
+                                       FontAttributes="Bold"
+                                       Text="{Binding PackingAdvanceOutstanding, StringFormat='{0:N2}'}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <Label Margin="16,8,16,0"
+                           TextColor="#D32F2F"
+                           Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding HasError}" />
+
+                    <Label Margin="16,8,16,4"
+                           FontAttributes="Bold"
+                           Text="Cash / Bank Book" />
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <CollectionView.EmptyView>
+                <Label Margin="24"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Text="No payments yet. Tap Add to record a payment or receipt." />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="data:GbPayment">
+                    <Border Margin="12,6"
+                            Padding="12"
+                            Stroke="LightGray"
+                            StrokeShape="RoundRectangle 8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label FontAttributes="Bold"
+                                       FontSize="16"
+                                       Text="{Binding PartyName}" />
+                                <Label FontSize="13"
+                                       Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}" />
+                                <Label FontSize="12"
+                                       TextColor="Gray"
+                                       Text="{Binding PartyTypeText}" />
+                                <Label FontSize="12"
+                                       TextColor="Gray"
+                                       Text="{Binding PaymentModeText}" />
+                                <Label FontSize="12"
+                                       TextColor="Gray"
+                                       Text="{Binding ReferenceNumber, StringFormat='Ref: {0}'}" />
+                                <Label FontSize="12"
+                                       TextColor="Gray"
+                                       Text="{Binding Notes}" />
+                                <VerticalStackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:GbPaymentsViewModel}}, Path=EditCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </VerticalStackLayout.GestureRecognizers>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                <Label FontSize="11"
+                                       HorizontalTextAlignment="End"
+                                       TextColor="Gray"
+                                       Text="{Binding DirectionText}" />
+                                <Label FontAttributes="Bold"
+                                       FontSize="16"
+                                       HorizontalTextAlignment="End"
+                                       Text="{Binding Amount, StringFormat='{0:N2}'}" />
+                                <Button Text="Delete"
+                                        FontSize="12"
+                                        Padding="10,4"
+                                        BackgroundColor="#D32F2F"
+                                        TextColor="White"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:GbPaymentsViewModel}}, Path=DeleteCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+
+</ContentPage>

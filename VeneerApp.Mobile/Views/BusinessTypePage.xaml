@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VeneerApp.Mobile.Views.BusinessTypePage"
+             Shell.NavBarIsVisible="False"
+             Title="Choose Business">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="20"
+                             VerticalOptions="Center">
+
+            <Label Text="Welcome"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Select the business you want to manage"
+                   FontSize="16"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <Border Margin="0,16,0,0"
+                    Stroke="#8D6E63"
+                    StrokeThickness="1"
+                    Padding="0"
+                    StrokeShape="RoundRectangle 16">
+                <Button x:Name="VeneerButton"
+                        Text="🌳  Veneer Peeling"
+                        HeightRequest="80"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        BackgroundColor="#8D6E63"
+                        TextColor="White"
+                        Clicked="OnVeneerSelected" />
+            </Border>
+
+            <Border Stroke="#2E7D32"
+                    StrokeThickness="1"
+                    Padding="0"
+                    StrokeShape="RoundRectangle 16">
+                <Button x:Name="GrassBroomButton"
+                        Text="🧹  Grass Broom"
+                        HeightRequest="80"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        BackgroundColor="#2E7D32"
+                        TextColor="White"
+                        Clicked="OnGrassBroomSelected" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

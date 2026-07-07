@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbSalesPage"
+             x:DataType="viewmodels:GbSalesViewModel"
+             Title="Sales">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add" Command="{Binding AddCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*">
+        <Label Grid.Row="0"
+               Margin="16,8"
+               TextColor="#D32F2F"
+               Text="{Binding ErrorMessage}"
+               IsVisible="{Binding HasError}" />
+
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Sales}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Margin="24"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Text="No sales yet. Tap Add to record one." />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:GbSaleListItem">
+                        <Border Margin="12,6"
+                                Padding="12"
+                                Stroke="LightGray"
+                                StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label FontAttributes="Bold"
+                                           FontSize="16"
+                                           Text="{Binding BuyerName}" />
+                                    <Label FontSize="13"
+                                           Text="{Binding InvoiceNumber, StringFormat='Invoice: {0}'}" />
+                                    <Label FontSize="13"
+                                           Text="{Binding SaleDate, StringFormat='Date: {0:yyyy-MM-dd}'}" />
+                                    <Label FontSize="13"
+                                           Text="{Binding NetWeight, StringFormat='Net: {0:N2} Kg'}" />
+                                    <Label FontSize="14"
+                                           FontAttributes="Bold"
+                                           TextColor="#2E7D32"
+                                           Text="{Binding TotalAmount, StringFormat='Total: {0:N2}'}" />
+                                    <Label FontSize="13"
+                                           TextColor="#D32F2F"
+                                           Text="{Binding OutstandingAmount, StringFormat='Outstanding: {0:N2}'}" />
+                                    <Label FontSize="12"
+                                           TextColor="Gray"
+                                           Text="{Binding PaymentStatusText, StringFormat='Payment: {0}'}" />
+                                    <VerticalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:GbSalesViewModel}}, Path=EditCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </VerticalStackLayout.GestureRecognizers>
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="1"
+                                        Text="Delete"
+                                        VerticalOptions="Center"
+                                        BackgroundColor="#D32F2F"
+                                        TextColor="White"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:GbSalesViewModel}}, Path=DeleteCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+
+</ContentPage>

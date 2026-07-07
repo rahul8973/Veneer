@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             xmlns:data="clr-namespace:VeneerApp.Mobile.Data.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbWorkerAdvancesPage"
+             x:DataType="viewmodels:GbWorkerAdvancesViewModel"
+             Title="Advances">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Outstanding balance + entry form -->
+        <VerticalStackLayout Grid.Row="0" Padding="16,12" Spacing="10">
+
+            <Border Padding="12"
+                    Stroke="#EF6C00"
+                    StrokeShape="RoundRectangle 8"
+                    BackgroundColor="#FFF3E0">
+                <VerticalStackLayout Spacing="2">
+                    <Label FontSize="14"
+                           Text="{Binding WorkerName, StringFormat='Worker: {0}'}" />
+                    <Label FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#EF6C00"
+                           Text="{Binding OutstandingAdvance, StringFormat='Outstanding Advance: {0:N2}'}" />
+                    <Label FontSize="11"
+                           TextColor="Gray"
+                           Text="Advances are tracked separately from weekly wages." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Transaction type" />
+            <Picker ItemsSource="{Binding TransactionTypes}"
+                    SelectedItem="{Binding EntryType}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                    <Label Text="Date" />
+                    <DatePicker Date="{Binding EntryDate}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                    <Label Text="Amount" />
+                    <Entry Text="{Binding EntryAmount}"
+                           Keyboard="Numeric"
+                           Placeholder="0" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Notes" />
+            <Entry Text="{Binding EntryNotes}"
+                   Placeholder="Optional notes" />
+
+            <Label TextColor="#D32F2F"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Button Text="Add Entry"
+                    Command="{Binding AddCommand}" />
+        </VerticalStackLayout>
+
+        <Label Grid.Row="1"
+               Margin="16,4"
+               FontAttributes="Bold"
+               Text="Ledger" />
+
+        <!-- Advance ledger -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Entries}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Margin="24"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Text="No advance transactions yet." />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="data:GbWorkerAdvance">
+                    <Border Margin="12,6"
+                            Padding="12"
+                            Stroke="LightGray"
+                            StrokeShape="RoundRectangle 8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label FontAttributes="Bold"
+                                       FontSize="15"
+                                       Text="{Binding TypeText}" />
+                                <Label FontSize="13"
+                                       Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}" />
+                                <Label FontSize="12"
+                                       TextColor="Gray"
+                                       Text="{Binding Notes}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                <Label FontAttributes="Bold"
+                                       FontSize="15"
+                                       HorizontalTextAlignment="End"
+                                       Text="{Binding Amount, StringFormat='{0:N2}'}" />
+                                <Button Text="Delete"
+                                        FontSize="12"
+                                        Padding="10,4"
+                                        BackgroundColor="#D32F2F"
+                                        TextColor="White"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:GbWorkerAdvancesViewModel}}, Path=DeleteCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

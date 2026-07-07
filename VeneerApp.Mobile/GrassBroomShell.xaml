@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="VeneerApp.Mobile.GrassBroomShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:gb="clr-namespace:VeneerApp.Mobile.Views.GrassBroom"
+    Title="Grass Broom">
+
+    <!-- Dashboard is the landing page after sign-in; its tiles navigate to each module
+         below via absolute routes (//RouteName), so every module is a ShellContent here. -->
+    <FlyoutItem Title="Dashboard">
+        <ShellContent
+            Title="Dashboard"
+            ContentTemplate="{DataTemplate gb:GbDashboardPage}"
+            Route="GbDashboardPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Suppliers">
+        <ShellContent
+            Title="Suppliers"
+            ContentTemplate="{DataTemplate gb:GbSuppliersPage}"
+            Route="GbSuppliersPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Purchases">
+        <ShellContent
+            Title="Purchases"
+            ContentTemplate="{DataTemplate gb:GbPurchasesPage}"
+            Route="GbPurchasesPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Daily Labour">
+        <ShellContent
+            Title="Daily Labour"
+            ContentTemplate="{DataTemplate gb:GbWorkersPage}"
+            Route="GbWorkersPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Packing Labour">
+        <ShellContent
+            Title="Packing Labour"
+            ContentTemplate="{DataTemplate gb:GbPackingWorkersPage}"
+            Route="GbPackingWorkersPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Inventory">
+        <ShellContent
+            Title="Inventory"
+            ContentTemplate="{DataTemplate gb:GbInventoryPage}"
+            Route="GbInventoryPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Buyers">
+        <ShellContent
+            Title="Buyers"
+            ContentTemplate="{DataTemplate gb:GbBuyersPage}"
+            Route="GbBuyersPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Sales">
+        <ShellContent
+            Title="Sales"
+            ContentTemplate="{DataTemplate gb:GbSalesPage}"
+            Route="GbSalesPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Expenses">
+        <ShellContent
+            Title="Expenses"
+            ContentTemplate="{DataTemplate gb:GbExpensesPage}"
+            Route="GbExpensesPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Payments">
+        <ShellContent
+            Title="Payments"
+            ContentTemplate="{DataTemplate gb:GbPaymentsPage}"
+            Route="GbPaymentsPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Reports">
+        <ShellContent
+            Title="Reports"
+            ContentTemplate="{DataTemplate gb:GbReportsPage}"
+            Route="GbReportsPage" />
+    </FlyoutItem>
+
+</Shell>

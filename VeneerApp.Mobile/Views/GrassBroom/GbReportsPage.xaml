@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbReportsPage"
+             x:DataType="viewmodels:GbReportsViewModel"
+             Title="Reports">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12" Spacing="12">
+
+            <Label Text="Financial Reports"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="4,0" />
+
+            <Label Text="Choose a report, pick a period, and tap Generate. Reports are read-only and shown on screen."
+                   FontSize="13"
+                   TextColor="Gray"
+                   Margin="4,0" />
+
+            <!-- Report tiles: two-column grid over the four financial reports. -->
+            <CollectionView ItemsSource="{Binding Tiles}"
+                            SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical"
+                                     Span="2"
+                                     HorizontalItemSpacing="8"
+                                     VerticalItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:GbReportTile">
+                        <Border Padding="16"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="{Binding AccentColor}"
+                                HeightRequest="140">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:GbReportsViewModel}}, Path=OpenTileCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                                <Label Text="{Binding Glyph}"
+                                       FontSize="30"
+                                       TextColor="White" />
+                                <Label Text="{Binding Title}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="White" />
+                                <Label Text="{Binding Description}"
+                                       FontSize="12"
+                                       TextColor="White" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

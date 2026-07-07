@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels"
+             x:Class="VeneerApp.Mobile.Views.HomePage"
+             x:DataType="viewmodels:HomeViewModel"
+             Title="Home">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <Label Text="{Binding WelcomeMessage}"
+                   FontSize="26"
+                   FontAttributes="Bold" />
+
+            <Label Text="{Binding RoleLabel}"
+                   FontSize="14"
+                   TextColor="Gray" />
+
+            <Border Padding="12"
+                    Stroke="LightGray"
+                    StrokeShape="RoundRectangle 10"
+                    BackgroundColor="#ECEFF1">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                        <Label Text="Sync" FontAttributes="Bold" FontSize="14" />
+                        <Label Text="{Binding SyncStatus}" FontSize="12" TextColor="Gray" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1"
+                            Text="Sync now"
+                            Command="{Binding SyncNowCommand}"
+                            IsEnabled="{Binding IsOnline}"
+                            VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Start" />
+
+            <Label Text="{Binding StatusMessage}"
+                   TextColor="#2E7D32"
+                   IsVisible="{Binding HasStatus}" />
+
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="#D32F2F"
+                   IsVisible="{Binding HasError}" />
+
+            <Grid RowDefinitions="Auto,Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  RowSpacing="12"
+                  ColumnSpacing="12">
+
+                <Border Grid.Row="0" Grid.Column="0"
+                        Padding="16"
+                        Stroke="LightGray"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#E3F2FD">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="📦" FontSize="32" />
+                        <Label Text="Buy Orders" FontAttributes="Bold" FontSize="16" />
+                        <Label Text="View and manage purchases" FontSize="12" TextColor="Gray" />
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToBuyOrdersCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                        Padding="16"
+                        Stroke="LightGray"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#E8F5E9">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="🛒" FontSize="32" />
+                        <Label Text="Sell Orders" FontAttributes="Bold" FontSize="16" />
+                        <Label Text="View and manage sales" FontSize="12" TextColor="Gray" />
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToSellOrdersCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0"
+                        Padding="16"
+                        Stroke="LightGray"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#FFF3E0">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="🎤" FontSize="32" />
+                        <Label Text="Add by Voice" FontAttributes="Bold" FontSize="16" />
+                        <Label Text="Speak a new buy order" FontSize="12" TextColor="Gray" />
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding VoiceAddCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                        Padding="16"
+                        Stroke="LightGray"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#F3E5F5">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="📊" FontSize="32" />
+                        <Label Text="Dashboard" FontAttributes="Bold" FontSize="16" />
+                        <Label Text="Business summary" FontSize="12" TextColor="Gray" />
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToDashboardCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                        Padding="16"
+                        Stroke="LightGray"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#FFEBEE">
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="🚪" FontSize="24" VerticalOptions="Center" />
+                        <Label Text="Log out" FontAttributes="Bold" FontSize="16" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding LogoutCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

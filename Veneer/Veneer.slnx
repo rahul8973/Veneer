@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Veneer.Api/Veneer.Api.csproj" />
+    <Project Path="src/Veneer.Mobile/Veneer.Mobile.csproj" />
+    <Project Path="src/Veneer.Shared/Veneer.Shared.csproj" />
+  </Folder>
+</Solution>

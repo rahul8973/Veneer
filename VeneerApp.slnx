@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="VeneerApp.Api/VeneerApp.Api.csproj" />
+  <Project Path="VeneerApp.Mobile/VeneerApp.Mobile.csproj" />
+  <Project Path="VeneerApp.Shared/VeneerApp.Shared.csproj" />
+</Solution>

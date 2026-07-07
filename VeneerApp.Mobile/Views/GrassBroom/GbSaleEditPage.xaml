@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             xmlns:data="clr-namespace:VeneerApp.Mobile.Data.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbSaleEditPage"
+             x:DataType="viewmodels:GbSaleEditViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Buyer" />
+            <Picker ItemsSource="{Binding Buyers}"
+                    SelectedItem="{Binding SelectedBuyer}"
+                    ItemDisplayBinding="{Binding CompanyName, x:DataType=data:GbBuyer}"
+                    Title="Select a buyer" />
+
+            <Label Text="Invoice number" />
+            <Entry Text="{Binding InvoiceNumber}"
+                   Placeholder="e.g. INV-1001" />
+
+            <Label Text="Sale date" />
+            <DatePicker Date="{Binding SaleDate}" />
+
+            <Label Text="Vehicle number" />
+            <Entry Text="{Binding VehicleNumber}"
+                   Placeholder="e.g. RJ14 AB 1234" />
+
+            <Label Text="Gross weight (Kg)" />
+            <Entry Text="{Binding GrossWeight}"
+                   Keyboard="Numeric"
+                   Placeholder="0" />
+
+            <Label Text="Net weight (Kg)" />
+            <Entry Text="{Binding NetWeight}"
+                   Keyboard="Numeric"
+                   Placeholder="0" />
+
+            <Label Text="Rate per Kg" />
+            <Entry Text="{Binding PricePerKg}"
+                   Keyboard="Numeric"
+                   Placeholder="0" />
+
+            <Label Text="Miscellaneous charges" />
+            <Entry Text="{Binding MiscCharges}"
+                   Keyboard="Numeric"
+                   Placeholder="0" />
+
+            <Label Text="Payment status" />
+            <Picker ItemsSource="{Binding PaymentStatuses}"
+                    SelectedItem="{Binding PaymentStatus}" />
+
+            <Label Text="Paid amount" />
+            <Entry Text="{Binding PaidAmount}"
+                   Keyboard="Numeric"
+                   Placeholder="0" />
+
+            <Label Text="Remarks" />
+            <Editor Text="{Binding Remarks}"
+                    AutoSize="TextChanges"
+                    HeightRequest="70"
+                    Placeholder="Optional remarks" />
+
+            <!-- Live computed summary based on the business rule. -->
+            <Border Padding="12"
+                    Stroke="#2E7D32"
+                    StrokeShape="RoundRectangle 8"
+                    BackgroundColor="#E8F5E9">
+                <VerticalStackLayout Spacing="4">
+                    <Label FontSize="15"
+                           FontAttributes="Bold"
+                           Text="{Binding TotalAmount, StringFormat='Total Amount (Net × Rate + Misc): {0:N2}'}" />
+                    <Label FontSize="13"
+                           TextColor="#D32F2F"
+                           Text="{Binding OutstandingAmount, StringFormat='Outstanding: {0:N2}'}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label TextColor="#D32F2F"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Button Text="Save"
+                    Command="{Binding SaveCommand}" />
+
+            <Button Text="Cancel"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#512BD4, Dark=White}"
+                    Command="{Binding CancelCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

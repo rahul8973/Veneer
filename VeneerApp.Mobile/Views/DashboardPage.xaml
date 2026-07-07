@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels"
+             x:Class="VeneerApp.Mobile.Views.DashboardPage"
+             x:DataType="viewmodels:DashboardViewModel"
+             Title="Dashboard">
+
+    <RefreshView IsRefreshing="{Binding IsBusy}" Command="{Binding RefreshCommand}">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="14">
+
+                <Label Text="Business Summary"
+                       FontSize="24"
+                       FontAttributes="Bold" />
+
+                <Label Text="{Binding ErrorMessage}"
+                       TextColor="#D32F2F"
+                       IsVisible="{Binding HasError}" />
+
+                <Border Padding="16" Stroke="LightGray" StrokeShape="RoundRectangle 12" BackgroundColor="#E3F2FD">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Buy Orders" FontSize="14" TextColor="Gray" />
+                        <Label Text="{Binding BuyOrderCount}" FontSize="28" FontAttributes="Bold" />
+                        <Label Text="{Binding TotalSpend, StringFormat='Total spend: {0:N2}'}" FontSize="14" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="16" Stroke="LightGray" StrokeShape="RoundRectangle 12" BackgroundColor="#E8F5E9">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Sell Orders" FontSize="14" TextColor="Gray" />
+                        <Label Text="{Binding SellOrderCount}" FontSize="28" FontAttributes="Bold" />
+                        <Label Text="{Binding TotalRevenue, StringFormat='Total revenue: {0:N2}'}" FontSize="14" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="16" Stroke="LightGray" StrokeShape="RoundRectangle 12" BackgroundColor="#FFF8E1">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Net Margin (Revenue − Spend)" FontSize="14" TextColor="Gray" />
+                        <Label Text="{Binding NetMargin, StringFormat='{0:N2}'}" FontSize="28" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+
+</ContentPage>

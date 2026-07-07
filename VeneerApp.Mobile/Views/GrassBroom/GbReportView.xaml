@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbReportView"
+             x:DataType="viewmodels:GbReportBaseViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Filter panel: period preset, optional custom range, and Generate. -->
+        <VerticalStackLayout Grid.Row="0" Padding="16,12" Spacing="8">
+
+            <Label FontSize="12" TextColor="Gray" Text="Period" />
+            <Picker ItemsSource="{Binding Periods}"
+                    SelectedItem="{Binding Period}"
+                    Title="Select a period" />
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="8"
+                  IsVisible="{Binding IsCustom}">
+                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                    <Label FontSize="12" TextColor="Gray" Text="From" />
+                    <DatePicker Date="{Binding CustomFrom}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                    <Label FontSize="12" TextColor="Gray" Text="To" />
+                    <DatePicker Date="{Binding CustomTo}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Button Text="Generate"
+                    Command="{Binding GenerateCommand}" />
+
+            <Label FontAttributes="Italic"
+                   FontSize="13"
+                   TextColor="Gray"
+                   Text="{Binding RangeText}"
+                   IsVisible="{Binding HasGenerated}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Start" />
+
+            <Label TextColor="#D32F2F"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+        </VerticalStackLayout>
+
+        <!-- Column header row. -->
+        <Grid Grid.Row="1"
+              Margin="16,4"
+              ColumnDefinitions="2*,*,*,*"
+              ColumnSpacing="4">
+            <Label Grid.Column="0"
+                   FontSize="12"
+                   FontAttributes="Bold"
+                   TextColor="Gray"
+                   Text="Item" />
+            <Label Grid.Column="1"
+                   FontSize="12"
+                   FontAttributes="Bold"
+                   TextColor="Gray"
+                   HorizontalTextAlignment="End"
+                   Text="Amount" />
+            <Label Grid.Column="2"
+                   FontSize="12"
+                   FontAttributes="Bold"
+                   TextColor="Gray"
+                   HorizontalTextAlignment="End"
+                   Text="{Binding SecondaryColumnLabel}"
+                   IsVisible="{Binding HasSecondaryColumn}" />
+            <Label Grid.Column="3"
+                   FontSize="12"
+                   FontAttributes="Bold"
+                   TextColor="Gray"
+                   HorizontalTextAlignment="End"
+                   Text="{Binding TertiaryColumnLabel}"
+                   IsVisible="{Binding HasTertiaryColumn}" />
+        </Grid>
+
+        <!-- Report rows. -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Lines}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Margin="24"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Text="Select a period and tap Generate to view the report." />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewmodels:GbReportLine">
+                    <Grid Margin="16,6"
+                          ColumnDefinitions="2*,*,*,*"
+                          ColumnSpacing="4">
+                        <VerticalStackLayout Grid.Column="0" Spacing="1">
+                            <Label FontSize="15"
+                                   Text="{Binding Label}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding IsEmphasized}"
+                                                 Value="True">
+                                        <Setter Property="FontAttributes" Value="Bold" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label FontSize="12"
+                                   TextColor="Gray"
+                                   Text="{Binding Detail}"
+                                   IsVisible="{Binding HasDetail}" />
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="1"
+                               FontSize="15"
+                               HorizontalTextAlignment="End"
+                               VerticalOptions="Center"
+                               Text="{Binding AmountText}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsEmphasized}"
+                                             Value="True">
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                        <Label Grid.Column="2"
+                               FontSize="15"
+                               TextColor="#2E7D32"
+                               HorizontalTextAlignment="End"
+                               VerticalOptions="Center"
+                               Text="{Binding SecondaryAmountText}"
+                               IsVisible="{Binding HasSecondary}" />
+
+                        <Label Grid.Column="3"
+                               FontSize="15"
+                               TextColor="#C62828"
+                               HorizontalTextAlignment="End"
+                               VerticalOptions="Center"
+                               Text="{Binding TertiaryAmountText}"
+                               IsVisible="{Binding HasTertiary}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentView>

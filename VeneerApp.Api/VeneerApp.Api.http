@@ -1,0 +1,43 @@
+@VeneerApp.Api_HostAddress = http://localhost:5016
+
+### Get all buy orders
+GET {{VeneerApp.Api_HostAddress}}/buyorders/
+Accept: application/json
+
+### Create a buy order
+POST {{VeneerApp.Api_HostAddress}}/buyorders/
+Content-Type: application/json
+
+{
+  "supplierName": "Himalayan Timber Co.",
+  "quality": "High",
+  "quantity": 12.5,
+  "unit": "CubicMeter",
+  "unitPrice": 8500,
+  "currency": "NPR",
+  "orderDate": "2025-01-15",
+  "notes": "First shipment of the season"
+}
+
+### Get a buy order by id (replace the id with one returned by create)
+GET {{VeneerApp.Api_HostAddress}}/buyorders/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Update a buy order (replace the id with one returned by create)
+PUT {{VeneerApp.Api_HostAddress}}/buyorders/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "supplierName": "Himalayan Timber Co.",
+  "quality": "Medium",
+  "quantity": 10,
+  "unit": "CubicMeter",
+  "unitPrice": 9000,
+  "currency": "NPR",
+  "notes": "Adjusted quantity and grade"
+}
+
+### Delete a buy order (replace the id with one returned by create)
+DELETE {{VeneerApp.Api_HostAddress}}/buyorders/00000000-0000-0000-0000-000000000000
+
+###

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             xmlns:data="clr-namespace:VeneerApp.Mobile.Data.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbExpensesPage"
+             x:DataType="viewmodels:GbExpensesViewModel"
+             Title="Expenses">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add" Command="{Binding AddCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- Today / this-month totals summary. -->
+        <Grid Grid.Row="0"
+              Margin="16,12,16,4"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="8">
+
+            <Border Grid.Column="0"
+                    Padding="12"
+                    Stroke="#C62828"
+                    StrokeShape="RoundRectangle 8"
+                    BackgroundColor="#FFEBEE">
+                <VerticalStackLayout Spacing="2">
+                    <Label FontSize="12" TextColor="#C62828" Text="Today" />
+                    <Label FontSize="18"
+                           FontAttributes="Bold"
+                           Text="{Binding TodayTotal, StringFormat='{0:N2}'}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Padding="12"
+                    Stroke="#C62828"
+                    StrokeShape="RoundRectangle 8"
+                    BackgroundColor="#FFEBEE">
+                <VerticalStackLayout Spacing="2">
+                    <Label FontSize="12" TextColor="#C62828" Text="This Month" />
+                    <Label FontSize="18"
+                           FontAttributes="Bold"
+                           Text="{Binding MonthTotal, StringFormat='{0:N2}'}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Label Grid.Row="1"
+               Margin="16,8,16,0"
+               TextColor="#D32F2F"
+               Text="{Binding ErrorMessage}"
+               IsVisible="{Binding HasError}" />
+
+        <Label Grid.Row="2"
+               Margin="16,8,16,4"
+               FontAttributes="Bold"
+               Text="Ledger" />
+
+        <!-- Expense ledger. -->
+        <RefreshView Grid.Row="3"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Expenses}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Margin="24"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Text="No expenses yet. Tap Add to record one." />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="data:GbExpense">
+                        <Border Margin="12,6"
+                                Padding="12"
+                                Stroke="LightGray"
+                                StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label FontAttributes="Bold"
+                                           FontSize="16"
+                                           Text="{Binding CategoryText}" />
+                                    <Label FontSize="13"
+                                           Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}" />
+                                    <Label FontSize="13"
+                                           Text="{Binding Payee, StringFormat='Payee: {0}'}" />
+                                    <Label FontSize="12"
+                                           TextColor="Gray"
+                                           Text="{Binding PaymentModeText}" />
+                                    <Label FontSize="12"
+                                           TextColor="Gray"
+                                           Text="{Binding Notes}" />
+                                    <VerticalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:GbExpensesViewModel}}, Path=EditCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </VerticalStackLayout.GestureRecognizers>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                    <Label FontAttributes="Bold"
+                                           FontSize="16"
+                                           TextColor="#C62828"
+                                           HorizontalTextAlignment="End"
+                                           Text="{Binding Amount, StringFormat='{0:N2}'}" />
+                                    <Button Text="Delete"
+                                            FontSize="12"
+                                            Padding="10,4"
+                                            BackgroundColor="#D32F2F"
+                                            TextColor="White"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:GbExpensesViewModel}}, Path=DeleteCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+
+</ContentPage>

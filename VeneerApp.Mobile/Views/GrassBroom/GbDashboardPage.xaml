@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbDashboardPage"
+             x:DataType="viewmodels:GbDashboardViewModel"
+             Title="Grass Broom Dashboard">
+
+    <RefreshView IsRefreshing="{Binding IsRefreshing}"
+                 Command="{Binding RefreshCommand}">
+        <ScrollView>
+            <VerticalStackLayout Padding="12" Spacing="12">
+
+                <Label Text="Overview"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       Margin="4,0" />
+
+                <!-- Summary stat cards. -->
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto"
+                      ColumnSpacing="8"
+                      RowSpacing="8">
+
+                    <Border Grid.Row="0" Grid.Column="0"
+                            Padding="12" StrokeShape="RoundRectangle 10"
+                            BackgroundColor="#E3F2FD" Stroke="#1565C0">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Today's Purchases" FontSize="12" TextColor="#1565C0" />
+                            <Label Text="{Binding TodayPurchaseTotal, StringFormat='{0:N2}'}"
+                                   FontSize="18" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="0" Grid.Column="1"
+                            Padding="12" StrokeShape="RoundRectangle 10"
+                            BackgroundColor="#E8F5E9" Stroke="#2E7D32">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Today's Sales" FontSize="12" TextColor="#2E7D32" />
+                            <Label Text="{Binding TodaySalesTotal, StringFormat='{0:N2}'}"
+                                   FontSize="18" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0"
+                            Padding="12" StrokeShape="RoundRectangle 10"
+                            BackgroundColor="#FFF3E0" Stroke="#EF6C00">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Pending Supplier Payments" FontSize="12" TextColor="#EF6C00" />
+                            <Label Text="{Binding PendingSupplierPayments, StringFormat='{0:N2}'}"
+                                   FontSize="18" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1"
+                            Padding="12" StrokeShape="RoundRectangle 10"
+                            BackgroundColor="#FCE4EC" Stroke="#AD1457">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Pending Buyer Payments" FontSize="12" TextColor="#AD1457" />
+                            <Label Text="{Binding PendingBuyerPayments, StringFormat='{0:N2}'}"
+                                   FontSize="18" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                            Padding="12" StrokeShape="RoundRectangle 10"
+                            BackgroundColor="#FFEBEE" Stroke="#C62828">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Monthly Expenses" FontSize="12" TextColor="#C62828" />
+                            <Label Text="{Binding MonthlyExpenses, StringFormat='{0:N2}'}"
+                                   FontSize="18" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
+                            Padding="12" StrokeShape="RoundRectangle 10"
+                            BackgroundColor="#EDE7F6" Stroke="#4527A0">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Monthly Profit (Sales − Purchases − Expenses)" FontSize="12" TextColor="#4527A0" />
+                            <Label Text="{Binding MonthlyProfit, StringFormat='{0:N2}'}"
+                                   FontSize="20" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Label Text="{Binding ErrorMessage}"
+                       TextColor="#D32F2F"
+                       IsVisible="{Binding HasError}" />
+
+                <Label Text="Modules"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       Margin="4,8,4,0" />
+
+                <!-- Module tiles: two-column grid over the ten modules. -->
+                <CollectionView ItemsSource="{Binding Tiles}"
+                                SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical"
+                                         Span="2"
+                                         HorizontalItemSpacing="8"
+                                         VerticalItemSpacing="8" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="viewmodels:GbDashboardTile">
+                            <Border Padding="16"
+                                    StrokeShape="RoundRectangle 12"
+                                    BackgroundColor="{Binding AccentColor}"
+                                    HeightRequest="110">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:GbDashboardViewModel}}, Path=OpenTileCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                                    <Label Text="{Binding Glyph}"
+                                           FontSize="30"
+                                           TextColor="White" />
+                                    <Label Text="{Binding Title}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="White" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+
+</ContentPage>

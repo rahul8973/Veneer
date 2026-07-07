@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels"
+             x:Class="VeneerApp.Mobile.Views.LoginPage"
+             x:DataType="viewmodels:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="Sign In">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="20"
+                             VerticalOptions="Center">
+
+            <Image Source="dotnet_bot.png"
+                   HeightRequest="120"
+                   HorizontalOptions="Center" />
+
+            <Label Text="VeneerApp"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Veneer Peeling Business Manager"
+                   FontSize="15"
+                   TextColor="Gray"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Choose how you want to sign in"
+                   Margin="0,16,0,0"
+                   FontSize="16"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Sign in as Admin (Azure AD B2B)"
+                    HeightRequest="52"
+                    Command="{Binding AdminLoginCommand}" />
+
+            <Button Text="Sign in as Customer (Azure AD B2C)"
+                    HeightRequest="52"
+                    BackgroundColor="#2E7D32"
+                    Command="{Binding CustomerLoginCommand}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="#D32F2F"
+                   IsVisible="{Binding HasError}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

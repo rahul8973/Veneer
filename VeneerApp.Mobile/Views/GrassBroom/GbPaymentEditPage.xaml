@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbPaymentEditPage"
+             x:DataType="viewmodels:GbPaymentEditViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Party type" />
+            <Picker ItemsSource="{Binding PartyTypes}"
+                    SelectedItem="{Binding PartyType}"
+                    Title="Supplier (pay out) or Buyer (receive in)" />
+
+            <Label FontSize="12"
+                   TextColor="Gray"
+                   Text="{Binding DirectionHint}" />
+
+            <Label Text="{Binding PartyLabel}" />
+            <Picker ItemsSource="{Binding Parties}"
+                    SelectedItem="{Binding SelectedParty}"
+                    ItemDisplayBinding="{Binding Name}"
+                    Title="Select a party" />
+
+            <Label Text="Date" />
+            <DatePicker Date="{Binding Date}" />
+
+            <Label Text="Amount" />
+            <Entry Text="{Binding Amount}"
+                   Keyboard="Numeric"
+                   Placeholder="0" />
+
+            <Label Text="Payment mode" />
+            <Picker ItemsSource="{Binding PaymentModes}"
+                    SelectedItem="{Binding PaymentMode}" />
+
+            <Label Text="Reference number" />
+            <Entry Text="{Binding ReferenceNumber}"
+                   Placeholder="Cheque / UPI / txn ref (optional)" />
+
+            <Label Text="Notes" />
+            <Editor Text="{Binding Notes}"
+                    AutoSize="TextChanges"
+                    HeightRequest="70"
+                    Placeholder="e.g. part payment against pending bills" />
+
+            <Label TextColor="#D32F2F"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Button Text="Save"
+                    Command="{Binding SaveCommand}" />
+
+            <Button Text="Cancel"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#512BD4, Dark=White}"
+                    Command="{Binding CancelCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

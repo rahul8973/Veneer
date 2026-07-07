@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels"
+             x:Class="VeneerApp.Mobile.Views.SellOrderEditPage"
+             x:DataType="viewmodels:SellOrderEditViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Customer name" />
+            <Entry Text="{Binding CustomerName}"
+                   Placeholder="e.g. Kathmandu Furniture Ltd." />
+
+            <Label Text="Quality" />
+            <Picker ItemsSource="{Binding Qualities}"
+                    SelectedItem="{Binding Quality}" />
+
+            <Label Text="Quantity" />
+            <Entry Text="{Binding Quantity}"
+                   Keyboard="Numeric"
+                   Placeholder="0" />
+
+            <Label Text="Unit of measure" />
+            <Picker ItemsSource="{Binding Units}"
+                    SelectedItem="{Binding Unit}" />
+
+            <Label Text="Unit price" />
+            <Entry Text="{Binding UnitPrice}"
+                   Keyboard="Numeric"
+                   Placeholder="0" />
+
+            <Label Text="Currency" />
+            <Picker ItemsSource="{Binding Currencies}"
+                    SelectedItem="{Binding Currency}" />
+
+            <Label Text="Order date" />
+            <DatePicker Date="{Binding OrderDate}" />
+
+            <Label Text="Notes" />
+            <Editor Text="{Binding Notes}"
+                    AutoSize="TextChanges"
+                    HeightRequest="80"
+                    Placeholder="Optional notes" />
+
+            <Label TextColor="#D32F2F"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Button Text="Save"
+                    Command="{Binding SaveCommand}" />
+
+            <Button Text="Cancel"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#512BD4, Dark=White}"
+                    Command="{Binding CancelCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

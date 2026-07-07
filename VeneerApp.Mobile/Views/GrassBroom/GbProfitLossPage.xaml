@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:VeneerApp.Mobile.Views.GrassBroom"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbProfitLossPage"
+             x:DataType="viewmodels:GbProfitLossViewModel"
+             Title="Profit &amp; Loss">
+    <views:GbReportView />
+</ContentPage>

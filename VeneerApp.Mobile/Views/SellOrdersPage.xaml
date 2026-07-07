@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:VeneerApp.Shared.Models;assembly=VeneerApp.Shared"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels"
+             x:Class="VeneerApp.Mobile.Views.SellOrdersPage"
+             x:DataType="viewmodels:SellOrdersViewModel"
+             Title="Sell Orders">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add" Command="{Binding AddCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <Grid Grid.Row="0"
+              Margin="12,12,12,4"
+              ColumnDefinitions="*,Auto,Auto"
+              ColumnSpacing="6">
+            <Entry Grid.Column="0"
+                   Placeholder="Search by customer"
+                   Text="{Binding SearchText}"
+                   ReturnCommand="{Binding SearchCommand}" />
+            <Button Grid.Column="1"
+                    Text="Search"
+                    Command="{Binding SearchCommand}" />
+            <Button Grid.Column="2"
+                    Text="Clear"
+                    Command="{Binding ClearSearchCommand}" />
+        </Grid>
+
+        <Label Grid.Row="1"
+               Margin="16,4"
+               TextColor="#D32F2F"
+               Text="{Binding ErrorMessage}"
+               IsVisible="{Binding HasError}" />
+
+        <RefreshView Grid.Row="2"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Orders}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Margin="24"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Text="No sell orders yet. Tap Add to create one." />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:SellOrder">
+                        <Border Margin="12,6"
+                                Padding="12"
+                                Stroke="LightGray"
+                                StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label FontAttributes="Bold"
+                                           FontSize="16"
+                                           Text="{Binding CustomerName}" />
+                                    <Label FontSize="13"
+                                           Text="{Binding Quality, StringFormat='Quality: {0}'}" />
+                                    <Label FontSize="13"
+                                           Text="{Binding Quantity, StringFormat='Quantity: {0}'}" />
+                                    <Label FontSize="13"
+                                           Text="{Binding Unit, StringFormat='Unit: {0}'}" />
+                                    <Label FontSize="13"
+                                           Text="{Binding OrderDate, StringFormat='Date: {0:yyyy-MM-dd}'}" />
+                                    <HorizontalStackLayout Spacing="4">
+                                        <Label FontAttributes="Bold"
+                                               FontSize="14"
+                                               Text="{Binding TotalPrice, StringFormat='Total: {0:N2}'}" />
+                                        <Label FontAttributes="Bold"
+                                               FontSize="14"
+                                               Text="{Binding Currency}" />
+                                    </HorizontalStackLayout>
+                                    <VerticalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellOrdersViewModel}}, Path=EditCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </VerticalStackLayout.GestureRecognizers>
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="1"
+                                        Text="Delete"
+                                        VerticalOptions="Center"
+                                        BackgroundColor="#D32F2F"
+                                        TextColor="White"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellOrdersViewModel}}, Path=DeleteCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+
+</ContentPage>

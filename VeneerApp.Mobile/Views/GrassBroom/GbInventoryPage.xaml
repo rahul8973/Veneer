@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             xmlns:data="clr-namespace:VeneerApp.Mobile.Data.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbInventoryPage"
+             x:DataType="viewmodels:GbInventoryViewModel"
+             Title="Inventory">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- On-hand balance + entry form -->
+        <VerticalStackLayout Grid.Row="0" Padding="16,12" Spacing="10">
+
+            <Border Padding="12"
+                    Stroke="#EF6C00"
+                    StrokeShape="RoundRectangle 8"
+                    BackgroundColor="#FFF3E0">
+                <VerticalStackLayout Spacing="2">
+                    <Label FontSize="14"
+                           Text="Packed bundles on hand" />
+                    <Label FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#EF6C00"
+                           Text="{Binding OnHandBundles, StringFormat='{0} bundles'}" />
+                    <Label FontSize="13"
+                           TextColor="Gray"
+                           Text="{Binding OnHandWeightKg, StringFormat='{0:N0} Kg (50 Kg / bundle)'}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Movement type" />
+            <Picker ItemsSource="{Binding MovementTypes}"
+                    SelectedItem="{Binding EntryType}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                    <Label Text="Date" />
+                    <DatePicker Date="{Binding EntryDate}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                    <Label Text="Bundles" />
+                    <Entry Text="{Binding EntryBundles}"
+                           Keyboard="Numeric"
+                           Placeholder="0" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Notes" />
+            <Entry Text="{Binding EntryNotes}"
+                   Placeholder="e.g. dispatch, wastage, opening stock" />
+
+            <Label TextColor="#D32F2F"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Button Text="Add Movement"
+                    Command="{Binding AddCommand}" />
+        </VerticalStackLayout>
+
+        <Label Grid.Row="1"
+               Margin="16,4"
+               FontAttributes="Bold"
+               Text="Ledger" />
+
+        <!-- Stock movement ledger -->
+        <RefreshView Grid.Row="2"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Movements}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Margin="24"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Text="No stock movements yet." />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="data:GbInventoryMovement">
+                        <Border Margin="12,6"
+                                Padding="12"
+                                Stroke="LightGray"
+                                StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label FontAttributes="Bold"
+                                           FontSize="15"
+                                           Text="{Binding TypeText}" />
+                                    <Label FontSize="13"
+                                           Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}" />
+                                    <Label FontSize="12"
+                                           TextColor="Gray"
+                                           Text="{Binding Notes}" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                    <Label FontAttributes="Bold"
+                                           FontSize="15"
+                                           HorizontalTextAlignment="End"
+                                           Text="{Binding Bundles, StringFormat='{0} bundles'}" />
+                                    <Label FontSize="12"
+                                           TextColor="Gray"
+                                           HorizontalTextAlignment="End"
+                                           Text="{Binding WeightKg, StringFormat='{0:N0} Kg'}" />
+                                    <Button Text="Delete"
+                                            FontSize="12"
+                                            Padding="10,4"
+                                            BackgroundColor="#D32F2F"
+                                            TextColor="White"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:GbInventoryViewModel}}, Path=DeleteCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+
+</ContentPage>

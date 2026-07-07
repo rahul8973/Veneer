@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VeneerApp.Mobile.ViewModels.GrassBroom"
+             x:Class="VeneerApp.Mobile.Views.GrassBroom.GbBuyerEditPage"
+             x:DataType="viewmodels:GbBuyerEditViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Company name" />
+            <Entry Text="{Binding CompanyName}"
+                   Placeholder="e.g. National Broom Works" />
+
+            <Label Text="Contact person" />
+            <Entry Text="{Binding ContactPerson}"
+                   Placeholder="Contact person" />
+
+            <Label Text="GST" />
+            <Entry Text="{Binding Gst}"
+                   Placeholder="GST number" />
+
+            <Label Text="Address" />
+            <Editor Text="{Binding Address}"
+                    AutoSize="TextChanges"
+                    HeightRequest="70"
+                    Placeholder="Address" />
+
+            <Label Text="Phone" />
+            <Entry Text="{Binding Phone}"
+                   Keyboard="Telephone"
+                   Placeholder="Phone number" />
+
+            <Label Text="Email" />
+            <Entry Text="{Binding Email}"
+                   Keyboard="Email"
+                   Placeholder="Email address" />
+
+            <Label Text="Notes" />
+            <Editor Text="{Binding Notes}"
+                    AutoSize="TextChanges"
+                    HeightRequest="70"
+                    Placeholder="Optional notes" />
+
+            <HorizontalStackLayout Spacing="12">
+                <Switch IsToggled="{Binding IsActive}" />
+                <Label VerticalOptions="Center" Text="Active" />
+            </HorizontalStackLayout>
+
+            <Label TextColor="#D32F2F"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Button Text="Save"
+                    Command="{Binding SaveCommand}" />
+
+            <Button Text="Cancel"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#512BD4, Dark=White}"
+                    Command="{Binding CancelCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
